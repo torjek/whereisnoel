@@ -7,7 +7,7 @@ on:
     - cron: "17,47 * * * *" # every 30 minutes
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site/**", "tools/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -31,8 +31,9 @@ jobs:
         id: release
         env:
           AGE_SECRET_KEY: ${{ secrets.AGE_SECRET_KEY }}
+          CHECK_KEY: ${{ github.event_name != 'schedule' && '1' || '0' }}
         run: |
-          if compgen -G "queue/*.age" > /dev/null && ! command -v age > /dev/null; then
+          if { compgen -G "queue/*.age" > /dev/null || [ "$CHECK_KEY" = 1 ]; } && ! command -v age > /dev/null; then
             sudo apt-get update -qq && sudo apt-get install -y -qq age > /dev/null
           fi
           python3 tools/release.py

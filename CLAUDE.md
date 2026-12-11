@@ -61,7 +61,10 @@ therefore appear 6 to 7 hours after Noel sends them.
 - `tools/post.py` queues a photo. `tools/release.py` publishes due posts (the
   workflow runs it with the `AGE_SECRET_KEY` secret). `tools/jpegcheck.py`
   refuses any JPEG that still carries metadata; the deploy runs it on every
-  photo. `tools/recipient.txt` is the public encryption key.
+  photo. `tools/recipient.txt` is the public encryption key. Deploys decrypt
+  `tools/keycheck.age` to confirm the `AGE_SECRET_KEY` secret matches it. After
+  replacing the key, re-create that file:
+  `printf whereisnoel | age -R tools/recipient.txt -o tools/keycheck.age`.
 - Preview locally: `cd site && python3 -m http.server`.
 - If the workflow stops running after a long quiet spell (GitHub pauses
   scheduled workflows in public repositories after 60 days without commits),

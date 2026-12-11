@@ -43,7 +43,8 @@ def when(text: str) -> dt.datetime:
 
 def main() -> int:
     items = sorted(QUEUE.glob("*.age"))
-    if not items:
+    check = os.environ.get("CHECK_KEY") == "1"  # set on deploys, not on the half-hourly runs
+    if not items and not check:
         print("Queue is empty.")
         output(False)
         return 0
@@ -64,6 +65,17 @@ def main() -> int:
         fd = os.open(keyfile, os.O_WRONLY | os.O_CREAT, 0o600)
         with os.fdopen(fd, "w") as fh:
             fh.write(key + "\n")
+        if check:
+            # tools/keycheck.age holds a fixed word, encrypted to tools/recipient.txt.
+            try:
+                ok = decrypt(ROOT / "tools" / "keycheck.age", keyfile).strip() == b"whereisnoel"
+            except Exception:
+                ok = False
+            if not ok:
+                print("::error::AGE_SECRET_KEY does not match tools/recipient.txt, so queued posts could not be published.")
+                output(False)
+                return 1
+            print("Secret key matches.")
         for item in items:
             try:
                 payload = json.loads(decrypt(item, keyfile))
