@@ -1,0 +1,22 @@
+# Only these paths belong in the repository. Anything else, such as an
+# original photo dropped next to it, is ignored so it can't be committed.
+/*
+!/.github/
+!/.gitignore
+!/CLAUDE.md
+!/queue/
+!/site/
+!/tools/
+
+/queue/*
+!/queue/.gitkeep
+!/queue/*.age
+/tools/node_modules/
+/tools/*.jpg
+/tools/*.jpeg
+/tools/*.heic
+*.HEIC
+*.heic
+*.dng
+.DS_Store
+__pycache__/

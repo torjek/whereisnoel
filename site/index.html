@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where is Noel?</title>
+<meta name="description" content="Noel's latest photo, and every place Noel has been, on a map of Southeast Asia.">
+<meta name="robots" content="noindex, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#cfe3e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#102029" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="map-data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg id="map" role="img" aria-labelledby="map-label">
+  <title id="map-label">Map of Southeast Asia</title>
+  <g id="land"><path class="shelf"/><path class="land"/><path class="borders"/></g>
+  <g id="trail"></g>
+</svg>
+
+<header id="title">
+  <h1>Where is Noel?</h1>
+  <p id="status"></p>
+</header>
+
+<figure id="card" hidden>
+  <button id="photo" type="button" aria-label="Enlarge photo"><img alt=""></button>
+  <figcaption id="caption" hidden></figcaption>
+</figure>
+
+<dialog id="viewer" aria-label="Photo"><img alt=""><p hidden></p></dialog>
+
+<noscript><p class="noscript">This map needs JavaScript.</p></noscript>
+</body>
+</html>

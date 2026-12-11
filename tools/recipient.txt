@@ -1,0 +1,2 @@
+# Public key: posts are encrypted to it. The matching secret key lives only in the AGE_SECRET_KEY repository secret.
+age12uu5nw433hujuwgakewkxp7gx9slcx36ru7xpn9pzdn5hgtyuy8sjqls6q

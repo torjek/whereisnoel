@@ -1,0 +1,212 @@
+/* Archivo and Newsreader, SIL Open Font License (fonts/OFL-*.txt) */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-vietnamese.woff2") format("woff2");
+  font-weight: 300 600;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin-ext.woff2") format("woff2");
+  font-weight: 300 600;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 300 600;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-italic-vietnamese.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-italic-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-italic-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* A printed map (paper land, cyan water) marked up with two pens. */
+:root {
+  --water: #cfe3e6;
+  --shelf: #dbecee;
+  --land: #fbfbf8;
+  --coast: #a3c4c9;
+  --border: #d2d6cf;
+  --pen: #2b3a98;
+  --now: #e3261d;
+  --ink: #1d2a30;
+  --muted: #4f6168;
+  --print: #fdfdfb;
+  --print-ink: #1d2a30;
+  --shadow: 16 44 56;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --water: #102029;
+    --shelf: #142833;
+    --land: #1c2b33;
+    --coast: #2c4550;
+    --border: #2d3f48;
+    --pen: #a8b6ff;
+    --now: #ff5b4f;
+    --ink: #e4ebed;
+    --muted: #9fb0b6;
+    --print: #e9e8e3;
+    --shadow: 0 0 0;
+  }
+}
+
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--water);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.shelf { fill: none; stroke: var(--shelf); stroke-width: var(--shelf-w, 5); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.land { fill: var(--land); stroke: var(--coast); stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.borders { fill: none; stroke: var(--border); stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+/* Pen marks */
+.route { fill: none; stroke: var(--pen); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 6 5 8 5 5 6; opacity: 0.8; }
+.x { fill: none; stroke: var(--pen); stroke-width: 2.2; stroke-linecap: round; }
+.x.now { stroke: var(--now); stroke-width: 3; }
+.link { fill: none; stroke: var(--now); stroke-width: 1.5; stroke-linecap: round; }
+.pin { fill: var(--now); }
+.x, .pin { transform-box: fill-box; transform-origin: center; }
+
+/* Title: set like the name of a map, in open water */
+#title {
+  position: fixed;
+  left: var(--m, 24px);
+  bottom: var(--m, 24px);
+  pointer-events: none;
+}
+h1 {
+  margin: 0;
+  font-weight: 300;
+  font-stretch: 125%;
+  font-size: clamp(30px, 3.4vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+#status {
+  max-width: 46ch;
+  margin: 0.55em 0 0;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.4;
+  color: var(--muted);
+}
+#status:empty { display: none; }
+
+/* The latest photo, as a print lying on the map */
+#card {
+  position: fixed;
+  left: 0;
+  top: 0;
+  margin: 0;
+  width: min-content;
+  padding: 7px;
+  background: var(--print);
+  box-shadow:
+    0 1px 1px rgb(var(--shadow) / 0.2),
+    0 10px 28px -10px rgb(var(--shadow) / 0.45);
+}
+#card[hidden] { display: none; }
+#card { min-width: min(220px, calc(100vw - 2 * var(--m, 16px))); box-sizing: border-box; }
+#photo {
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: #d9dedf;
+  cursor: zoom-in;
+}
+#photo img { display: block; width: 100%; height: 100%; }
+#photo:focus-visible, #viewer:focus-visible { outline: 2px solid var(--now); outline-offset: 3px; }
+#caption {
+  margin: 0 0 5px;
+  padding: 11px 5px 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.38;
+  color: var(--print-ink);
+  overflow-wrap: break-word;
+  white-space: pre-line;
+}
+
+#viewer {
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: 100vw;
+  max-height: 100vh;
+  cursor: zoom-out;
+}
+#viewer::backdrop { background: rgb(8 18 24 / 0.86); }
+#caption.clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  line-clamp: var(--lines);
+  overflow: hidden;
+}
+#viewer img { display: block; max-width: 94vw; max-height: 84vh; width: auto; height: auto; margin: 0 auto; }
+#viewer p {
+  max-width: 60ch;
+  margin: 14px auto 0;
+  padding: 0 16px;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #eef3f4;
+  white-space: pre-line;
+}
+
+.noscript { position: fixed; left: 24px; top: 24px; margin: 0; }
+
+/* Tall screens: title on top, photo below the map */
+@media (max-aspect-ratio: 9/10) {
+  #title { top: var(--m, 16px); bottom: auto; }
+  h1 { font-size: clamp(26px, 7.6vw, 40px); }
+  #caption { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .draw { animation: draw var(--t, 600ms) var(--d, 0ms) cubic-bezier(.5, 0, .3, 1) both; }
+  .pop { animation: pop 380ms var(--d, 0ms) cubic-bezier(.2, .8, .3, 1.3) both; }
+  .fade { animation: fade 500ms var(--d, 0ms) ease-out both; }
+}
+@keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

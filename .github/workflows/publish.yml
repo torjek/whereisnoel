@@ -1,0 +1,79 @@
+# Publishes queued posts once their delay has passed, then deploys the site.
+# Logs are public: nothing here prints captions, places or coordinates.
+name: Publish
+
+on:
+  schedule:
+    - cron: "17,47 * * * *" # every 30 minutes
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      released: ${{ steps.release.outputs.released }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release posts whose delay has passed
+        id: release
+        env:
+          AGE_SECRET_KEY: ${{ secrets.AGE_SECRET_KEY }}
+        run: |
+          if compgen -G "queue/*.age" > /dev/null && ! command -v age > /dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq age > /dev/null
+          fi
+          python3 tools/release.py
+
+      - name: Commit
+        if: steps.release.outputs.released == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data.json site/photos queue
+          git commit -q -m "Publish post"
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+            git pull -q --rebase origin main
+          done
+          exit 1
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.released == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check photos carry no metadata
+        run: |
+          shopt -s nullglob
+          python3 tools/jpegcheck.py site/photos/*.jpg
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
